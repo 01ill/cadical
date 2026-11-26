@@ -717,6 +717,7 @@ void Walker_DDFW::walk_ddfw_flip_lit (int lit) {
   const int idx = abs (lit);
   internal->set_val (idx, tmp);
   assert (internal->val (lit) > 0);
+  internal->external->localsearch_flips[std::abs (internal->i2e[idx])]++;
 
   make_clauses (lit);
   break_clauses (-lit);
@@ -1155,6 +1156,8 @@ bool Walker_DDFW::import_clauses (bool &failed) {
 int Internal::walk_ddfw_round (int64_t limit, bool prev) {
 
   stats.walk++;
+
+  external->localsearch_flips.assign(external->max_var + 1, 0);
 
   std::vector<int> propagated;
   bool failed = false; // Inconsistent assumptions?

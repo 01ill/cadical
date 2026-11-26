@@ -80,6 +80,8 @@ public:
   vector<int> assumptions; // External assumptions.
   vector<int> constraint;  // External constraint. Terminated by zero.
 
+  vector<int> localsearch_flips; // counts the flips in a localsearch round
+
   vector<int64_t>
       ext_units; // External units. Needed to compute LRAT for eclause
   vector<bool> ext_flags; // to avoid duplicate units

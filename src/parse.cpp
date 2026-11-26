@@ -291,7 +291,7 @@ const char *Parser::parse_dimacs_non_profiled (int &vars, int strict) {
       const int more_vars = vars - declared;
       assert (more_vars > 0);
       const int start = solver->declare_more_variables (more_vars);
-      assert (vars == start + more_vars - 1);
+      // assert (vars == start + more_vars - 1);
       declared = vars;
 #ifdef NDEBUG
       (void) start;

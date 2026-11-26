@@ -796,6 +796,17 @@ public:
   bool limit (const char *arg, int64_t val);
   bool is_valid_limit (const char *arg);
 
+
+  // reads the saved phase of a literal
+  // intended to read the best assignments of the local search rounds
+  int saved_phase(int lit);
+
+  // reads the flips of a literal
+  int localsearch_flips(int lit);
+
+  // return the k most flipped variables
+  std::vector<int> localsearch_most_flipped(int k);
+
   // The number of currently active variables and clauses can be queried by
   // these functions.  Variables become active if a clause is added with it.
   // They become inactive if they are eliminated or fixed at the root level
