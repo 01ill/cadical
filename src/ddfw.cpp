@@ -717,6 +717,7 @@ void Walker_DDFW::walk_ddfw_flip_lit (int lit) {
   const int idx = abs (lit);
   internal->set_val (idx, tmp);
   assert (internal->val (lit) > 0);
+  assert(static_cast<int>(internal->external->localsearch_flips.size()) >= internal->external->max_var + 1);
   internal->external->localsearch_flips[std::abs (internal->i2e[idx])]++;
 
   make_clauses (lit);
@@ -1157,7 +1158,12 @@ int Internal::walk_ddfw_round (int64_t limit, bool prev) {
 
   stats.walk++;
 
-  external->localsearch_flips.assign(external->max_var + 1, 0);
+  // uncomment to get only the flips of the last round
+  // external->localsearch_flips.assign(external->max_var + 1, 0);
+  // but ensure that capacity is there ...
+  if (external->localsearch_flips.size() < external->max_var + 1) {
+    external->localsearch_flips.resize(external->max_var + 1, 0);
+  }
 
   std::vector<int> propagated;
   bool failed = false; // Inconsistent assumptions?

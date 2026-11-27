@@ -953,6 +953,10 @@ int Internal::local_search () {
   assert (imports.empty ());
   assert (!level);
 
+  // comment this out and uncomment in ddfw.cpp if only the last local search round
+  // should count for the flips
+  external->localsearch_flips.assign(external->max_var + 1, 0);
+
   for (int i = 1; !res && i <= lim.localsearch; i++)
     res = local_search_round (i);
 
