@@ -806,18 +806,24 @@ public:
 
   // return the k most flipped variables
   std::vector<int> localsearch_most_flipped(int k);
+  // return the k most flipped variables and their count
+  std::vector<std::pair<int, int>> localsearch_most_flipped_with_counts(int k);
+  // return the k most broken variables and their count
+  // those are the variables which occur most often in broken clauses
+  std::vector<std::pair<int, int>> localsearch_most_broken_with_counts(int k);
 
-  // The number of currently active variables and clauses can be queried by
-  // these functions.  Variables become active if a clause is added with it.
-  // They become inactive if they are eliminated or fixed at the root level
-  // Clauses become inactive if they are satisfied, subsumed, eliminated.
-  // Redundant clauses are reduced regularly and thus the 'redundant'
-  // function is less useful.
+
+  // The number of currently active variables and clauses can be queried
+  // by these functions.  Variables become active if a clause is added
+  // with it. They become inactive if they are eliminated or fixed at
+  // the root level Clauses become inactive if they are satisfied,
+  // subsumed, eliminated. Redundant clauses are reduced regularly and
+  // thus the 'redundant' function is less useful.
   //
   //   require (VALID)
   //   ensure (VALID)
   //
-  int active () const;          // Number of active variables.
+  int active () const;      // Number of active variables.
   int64_t redundant () const;   // Number of active redundant clauses.
   int64_t irredundant () const; // Number of active irredundant clauses.
 

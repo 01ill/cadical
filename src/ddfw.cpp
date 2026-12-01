@@ -944,6 +944,19 @@ inline void Internal::walk_ddfw_save_minimum (Walker_DDFW &walker) {
 
   walker.minimum = broken;
 
+  // skip some walks while localsearch is getting started
+  if (stats.walk > 50) {
+      // internal->localsearch_broken_clauses.clear();
+      for (const auto & tagged : walker.broken) {
+          const DDFW_Counter & info = walker.clause_info(tagged.counter_pos);
+          if (info.binary) {
+              internal->localsearch_broken_clauses.push_back({info.binary_clause.lit, info.binary_clause.other});
+          } else {
+              internal->localsearch_broken_clauses.emplace_back(info.clause->begin(), info.clause->end());
+          }
+      }
+  }
+
 #ifndef NDEBUG
   for (auto i : vars) {
     const signed char tmp = vals[i];
@@ -1345,6 +1358,7 @@ int Internal::walk_ddfw_round (int64_t limit, bool prev) {
           continue;
         }
       }
+
       // transfer weights
       walker.transfer_weights ();
     }
