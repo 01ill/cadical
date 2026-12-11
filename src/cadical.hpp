@@ -796,6 +796,7 @@ public:
   bool limit (const char *arg, int64_t val);
   bool is_valid_limit (const char *arg);
 
+  // START LS_PATCH
 
   // reads the saved phase of a literal
   // intended to read the best assignments of the local search rounds
@@ -812,6 +813,9 @@ public:
   // those are the variables which occur most often in broken clauses
   std::vector<std::pair<int, int>> localsearch_most_broken_with_counts(int k);
 
+  std::vector<std::pair<int, int>> localsearch_weights(int k);
+
+  // END LS_PATCH
 
   // The number of currently active variables and clauses can be queried
   // by these functions.  Variables become active if a clause is added

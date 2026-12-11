@@ -47,8 +47,8 @@ namespace CaDiCaL {
         if (var < static_cast<int> (external->localsearch_flips.size ()) &&
             external->localsearch_flips[var]) {
           most_flips.emplace_back (var, external->localsearch_flips[var]);
-          std::printf ("c var %d has %d flips\n", var,
-                       external->localsearch_flips[var]);
+          // std::printf ("c var %d has %d flips\n", var,
+          //              external->localsearch_flips[var]);
         }
       }
       k = std::min (k, static_cast<int> (most_flips.size ()));
@@ -83,5 +83,23 @@ namespace CaDiCaL {
       });
       most_broken.resize (k); // cutoff the useless entries
       return most_broken;
+    }
+
+    std::vector<std::pair<int, int>> Solver::localsearch_weights(int k) {
+        std::vector<std::pair<int, int>> weights;
+        for (auto var : external->vars) {
+          if (var < static_cast<int> (external->localsearch_weights.size ())) {
+            weights.emplace_back (var, external->localsearch_weights[var].first);
+            // std::printf ("c var %d has %d flips\n", var,
+            //              external->localsearch_flips[var]);
+          }
+        }
+        k = std::min (k, static_cast<int> (weights.size ()));
+        std::partial_sort (weights.begin (), weights.begin () + k,
+                           weights.end (), [&] (std::pair<int, int> a, std::pair<int, int> b) {
+                             return a.second > b.second;
+                           });
+        weights.resize (k); // cutoff the useless entries
+        return weights;
     }
 }

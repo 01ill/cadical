@@ -283,7 +283,7 @@ struct Internal {
   vector<int> shrinkable;    // removable or poison in 'shrink'
   Reap reap;                 // radix heap for shrink
 
-  vector<vector<int>> localsearch_broken_clauses; // broken clauses after localsearch
+  vector<vector<int>> localsearch_broken_clauses; // broken clauses after localsearch (LS_PATCH)
   vector<int> sweep_schedule; // remember sweep varibles to reschedule
   uint64_t randomized_deciding;
   vector<int>

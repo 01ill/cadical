@@ -955,6 +955,11 @@ inline void Internal::walk_ddfw_save_minimum (Walker_DDFW &walker) {
               internal->localsearch_broken_clauses.emplace_back(info.clause->begin(), info.clause->end());
           }
       }
+
+      for (int i = 1; i < static_cast<int>(walker.var_weights.size()); i++) {
+          int idx = std::abs(i);
+          internal->external->localsearch_weights[internal->i2e[idx]] = { walker.var_weights[i].first, walker.var_weights[i].second };
+      }
   }
 
 #ifndef NDEBUG
@@ -1172,9 +1177,10 @@ int Internal::walk_ddfw_round (int64_t limit, bool prev) {
   stats.walk++;
 
   // uncomment to get only the flips of the last round
-  // external->localsearch_flips.assign(external->max_var + 1, 0);
+  external->localsearch_flips.assign(external->max_var + 1, 0);
+  external->localsearch_weights.assign(external->max_var + 1, {0, 0});
   // but ensure that capacity is there ...
-  if (external->localsearch_flips.size() < external->max_var + 1) {
+  if (static_cast<int>(external->localsearch_flips.size()) < external->max_var + 1) {
     external->localsearch_flips.resize(external->max_var + 1, 0);
   }
 

@@ -80,7 +80,9 @@ public:
   vector<int> assumptions; // External assumptions.
   vector<int> constraint;  // External constraint. Terminated by zero.
 
+  // LS_PATCH
   vector<int> localsearch_flips; // counts the flips in a localsearch round
+  vector<std::pair<double, double>> localsearch_weights; // localsearch weights (sat, unsat)
 
   vector<int64_t>
       ext_units; // External units. Needed to compute LRAT for eclause
