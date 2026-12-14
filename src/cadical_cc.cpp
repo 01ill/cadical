@@ -65,7 +65,7 @@ namespace CaDiCaL {
       std::unordered_map<int, int> lit_count;
       for (const auto & clause : internal->localsearch_broken_clauses) {
         for (auto lit : clause) {
-            lit_count[internal->externalize(lit)]++;
+            lit_count[std::abs(internal->externalize(lit))]++;
         }
       }
 
@@ -88,8 +88,8 @@ namespace CaDiCaL {
     std::vector<std::pair<int, int>> Solver::localsearch_weights(int k) {
         std::vector<std::pair<int, int>> weights;
         for (auto var : external->vars) {
-          if (var < static_cast<int> (external->localsearch_weights.size ())) {
-            weights.emplace_back (var, external->localsearch_weights[var].first);
+          if (var < static_cast<int> (external->localsearch_weights.size ()) && external->localsearch_weights[var].first > 0) {
+            weights.emplace_back (var, external->localsearch_weights[var].first * external->localsearch_weights[var].second);
             // std::printf ("c var %d has %d flips\n", var,
             //              external->localsearch_flips[var]);
           }

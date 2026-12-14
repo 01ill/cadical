@@ -539,6 +539,26 @@ void Walker_DDFW::save_final_minimum (size_t old_init_minimum) {
   }
   VERBOSE (3, "saving the final walk minimum %zd", minimum);
 
+  // skip some walks while localsearch is getting started
+  if (internal->stats.walk > 30) {
+      // internal->localsearch_broken_clauses.clear();
+      for (const auto & tagged : broken) {
+          const DDFW_Counter & info = clause_info(tagged.counter_pos);
+          if (info.binary) {
+              internal->localsearch_broken_clauses.push_back({info.binary_clause.lit, info.binary_clause.other});
+          } else {
+              internal->localsearch_broken_clauses.emplace_back(info.clause->begin(), info.clause->end());
+          }
+      }
+
+      for (int i = 1; i < static_cast<int>(var_weights.size()); i++) {
+          int idx = std::abs(i);
+          internal->external->localsearch_weights[internal->i2e[idx]].first += var_weights[i].first;
+          internal->external->localsearch_weights[internal->i2e[idx]].second += var_weights[i].second;
+      }
+  }
+
+
   if (!best_trail_pos || best_trail_pos == -1)
     LOG ("minimum already saved");
   else
@@ -718,7 +738,7 @@ void Walker_DDFW::walk_ddfw_flip_lit (int lit) {
   internal->set_val (idx, tmp);
   assert (internal->val (lit) > 0);
   assert(static_cast<int>(internal->external->localsearch_flips.size()) >= internal->external->max_var + 1);
-  internal->external->localsearch_flips[std::abs (internal->i2e[idx])]++;
+  internal->external->localsearch_flips[std::abs(internal->externalize(idx))]++;
 
   make_clauses (lit);
   break_clauses (-lit);
@@ -944,24 +964,6 @@ inline void Internal::walk_ddfw_save_minimum (Walker_DDFW &walker) {
 
   walker.minimum = broken;
 
-  // skip some walks while localsearch is getting started
-  if (stats.walk > 50) {
-      // internal->localsearch_broken_clauses.clear();
-      for (const auto & tagged : walker.broken) {
-          const DDFW_Counter & info = walker.clause_info(tagged.counter_pos);
-          if (info.binary) {
-              internal->localsearch_broken_clauses.push_back({info.binary_clause.lit, info.binary_clause.other});
-          } else {
-              internal->localsearch_broken_clauses.emplace_back(info.clause->begin(), info.clause->end());
-          }
-      }
-
-      for (int i = 1; i < static_cast<int>(walker.var_weights.size()); i++) {
-          int idx = std::abs(i);
-          internal->external->localsearch_weights[internal->i2e[idx]] = { walker.var_weights[i].first, walker.var_weights[i].second };
-      }
-  }
-
 #ifndef NDEBUG
   for (auto i : vars) {
     const signed char tmp = vals[i];
@@ -1177,7 +1179,7 @@ int Internal::walk_ddfw_round (int64_t limit, bool prev) {
   stats.walk++;
 
   // uncomment to get only the flips of the last round
-  external->localsearch_flips.assign(external->max_var + 1, 0);
+  // external->localsearch_flips.assign(external->max_var + 1, 0);
   external->localsearch_weights.assign(external->max_var + 1, {0, 0});
   // but ensure that capacity is there ...
   if (static_cast<int>(external->localsearch_flips.size()) < external->max_var + 1) {
