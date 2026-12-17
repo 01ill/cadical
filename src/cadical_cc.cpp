@@ -62,16 +62,13 @@ namespace CaDiCaL {
 
     std::vector<std::pair<int, int>> Solver::localsearch_most_broken_with_counts (int k) {
       std::vector<std::pair<int, int>> most_broken;
+      most_broken.reserve(external->max_var);
       std::unordered_map<int, int> lit_count;
-      for (const auto & clause : internal->localsearch_broken_clauses) {
-        for (auto lit : clause) {
-            lit_count[std::abs(internal->externalize(lit))]++;
+      for (auto var : external->vars) {
+          if (var < static_cast<int> (external->localsearch_broken.size ()) &&
+              external->localsearch_broken[var]) {
+            most_broken.emplace_back(var, external->localsearch_broken[var]);
         }
-      }
-
-      most_broken.reserve(lit_count.size());
-      for (const auto & entry : lit_count) {
-        most_broken.emplace_back(entry.first, entry.second);
       }
 
       k = std::min (k, static_cast<int> (most_broken.size ()));
@@ -85,8 +82,8 @@ namespace CaDiCaL {
       return most_broken;
     }
 
-    std::vector<std::pair<int, int>> Solver::localsearch_weights(int k) {
-        std::vector<std::pair<int, int>> weights;
+    std::vector<std::pair<int, double>> Solver::localsearch_weights(int k) {
+        std::vector<std::pair<int, double>> weights;
         for (auto var : external->vars) {
           if (var < static_cast<int> (external->localsearch_weights.size ()) && external->localsearch_weights[var].first > 0) {
             weights.emplace_back (var, external->localsearch_weights[var].first * external->localsearch_weights[var].second);
@@ -96,7 +93,7 @@ namespace CaDiCaL {
         }
         k = std::min (k, static_cast<int> (weights.size ()));
         std::partial_sort (weights.begin (), weights.begin () + k,
-                           weights.end (), [&] (std::pair<int, int> a, std::pair<int, int> b) {
+                           weights.end (), [&] (std::pair<int, double> a, std::pair<int, double> b) {
                              return a.second > b.second;
                            });
         weights.resize (k); // cutoff the useless entries

@@ -283,7 +283,6 @@ struct Internal {
   vector<int> shrinkable;    // removable or poison in 'shrink'
   Reap reap;                 // radix heap for shrink
 
-  vector<vector<int>> localsearch_broken_clauses; // broken clauses after localsearch (LS_PATCH)
   vector<int> sweep_schedule; // remember sweep varibles to reschedule
   uint64_t randomized_deciding;
   vector<int>
@@ -1450,7 +1449,7 @@ struct Internal {
   int walk_round (int64_t limit, bool prev);
   void walk ();
 
-  int walk_ddfw_round (int64_t limit, bool prev);
+  int walk_ddfw_round (int64_t limit, bool prev, int round);
   void walk_ddfw ();
   void walk_ddfw_save_minimum (Walker_DDFW &);
   void make_clauses_along_occurrences (Walker_DDFW &walker, int lit);

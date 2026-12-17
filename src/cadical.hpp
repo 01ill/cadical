@@ -813,7 +813,7 @@ public:
   // those are the variables which occur most often in broken clauses
   std::vector<std::pair<int, int>> localsearch_most_broken_with_counts(int k);
 
-  std::vector<std::pair<int, int>> localsearch_weights(int k);
+  std::vector<std::pair<int, double>> localsearch_weights(int k);
 
   // END LS_PATCH
 

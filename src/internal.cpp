@@ -925,7 +925,7 @@ int Internal::local_search_round (int round) {
 
   int res;
   if (opts.walkalgo == 1)
-    res = walk_ddfw_round (limit, true);
+    res = walk_ddfw_round (limit, true, round);
   else
     res = walk_round (limit, true);
 
@@ -956,8 +956,8 @@ int Internal::local_search () {
   // comment this out and uncomment in ddfw.cpp if only the last local search round
   // should count for the flips
   external->localsearch_flips.assign(external->max_var + 1, 0);
+  external->localsearch_broken.assign(external->max_var + 1, 0);
   external->localsearch_weights.assign(external->max_var + 1, {0, 0});
-  localsearch_broken_clauses.clear();
 
   for (int i = 1; !res && i <= lim.localsearch; i++)
     res = local_search_round (i);

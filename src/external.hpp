@@ -82,6 +82,7 @@ public:
 
   // LS_PATCH
   vector<int> localsearch_flips; // counts the flips in a localsearch round
+  vector<int> localsearch_broken; // counts the times a variable is in a broken clause
   vector<std::pair<double, double>> localsearch_weights; // localsearch weights (unsat, sat)
 
   vector<int64_t>
